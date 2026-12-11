@@ -730,24 +730,30 @@
 
   let started = false;
   let preloadedImage = null;
+  const stage2Clip = document.getElementById("stage2-clip");
+
+  function ensureClipPlaying() {
+    if (!stage2Clip) return;
+    stage2Clip.muted = true;
+    stage2Clip.defaultMuted = true;
+    stage2Clip.playsInline = true;
+    stage2Clip.loop = true;
+    if (stage2Clip.paused) {
+      stage2Clip.play().catch(() => {});
+    }
+  }
+
+  if (stage2Clip) {
+    ensureClipPlaying();
+    stage2Clip.addEventListener("canplay", ensureClipPlaying, { once: true });
+    window.addEventListener("touchstart", ensureClipPlaying, { passive: true });
+  }
 
   function startPortrait() {
     if (started) return;
     started = true;
     startTime = performance.now();
-    const clip = document.getElementById("stage2-clip");
-    if (clip) {
-      clip.muted = true;
-      clip.defaultMuted = true;
-      clip.playsInline = true;
-      clip.loop = true;
-      try { clip.currentTime = 0; } catch {}
-      clip.classList.add("visible");
-      const tryPlay = () => clip.play().catch(() => {});
-      if (clip.readyState >= 2) tryPlay();
-      else clip.addEventListener("canplay", tryPlay, { once: true });
-      tryPlay();
-    }
+    ensureClipPlaying();
     if (preloadedImage && preloadedImage.complete && preloadedImage.naturalWidth > 0) {
       image = preloadedImage;
       build();

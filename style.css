@@ -80,13 +80,6 @@ body[data-theme="paper"] {
   border-radius: 12px;
   pointer-events: none;
   z-index: 2;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  mix-blend-mode: screen;
-}
-
-#stage2-clip.visible {
-  opacity: 1;
 }
 
 /* Stage 1: Pink Matrix Rain & Morphing Particle Intro */
