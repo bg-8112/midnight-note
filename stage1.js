@@ -285,7 +285,7 @@
     const word = SEQUENCE[currentWordIndex];
     morphToWord(word);
 
-    const holdMs = FAST_FORWARD ? 700 : 2000;
+    const holdMs = 2000;
 
     wordTimer = setTimeout(() => {
       currentWordIndex++;

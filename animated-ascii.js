@@ -705,6 +705,8 @@
     if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
     if (calib && calib.done) { calib = null; showToast(""); return; }
     if (calib) { calibClick(e.clientX, e.clientY); return; }
+    const clip = document.getElementById("stage2-clip");
+    if (started && clip && clip.paused) clip.play().catch(() => {});
     setMouse(e.clientX, e.clientY);
   });
   window.addEventListener("keydown", (e) => {
@@ -735,8 +737,16 @@
     startTime = performance.now();
     const clip = document.getElementById("stage2-clip");
     if (clip) {
+      clip.muted = true;
+      clip.defaultMuted = true;
+      clip.playsInline = true;
+      clip.loop = true;
+      try { clip.currentTime = 0; } catch {}
       clip.classList.add("visible");
-      clip.play().catch(() => {});
+      const tryPlay = () => clip.play().catch(() => {});
+      if (clip.readyState >= 2) tryPlay();
+      else clip.addEventListener("canplay", tryPlay, { once: true });
+      tryPlay();
     }
     if (preloadedImage && preloadedImage.complete && preloadedImage.naturalWidth > 0) {
       image = preloadedImage;
