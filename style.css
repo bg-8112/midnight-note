@@ -69,19 +69,6 @@ body[data-theme="paper"] {
   z-index: 1;
 }
 
-#stage2-clip {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top, 14px));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(170px, 42vw);
-  max-height: 18vh;
-  object-fit: contain;
-  border-radius: 12px;
-  pointer-events: none;
-  z-index: 2;
-}
-
 /* Stage 1: Pink Matrix Rain & Morphing Particle Intro */
 #stage1 {
   position: fixed;

@@ -705,8 +705,6 @@
     if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
     if (calib && calib.done) { calib = null; showToast(""); return; }
     if (calib) { calibClick(e.clientX, e.clientY); return; }
-    const clip = document.getElementById("stage2-clip");
-    if (started && clip && clip.paused) clip.play().catch(() => {});
     setMouse(e.clientX, e.clientY);
   });
   window.addEventListener("keydown", (e) => {
@@ -730,30 +728,11 @@
 
   let started = false;
   let preloadedImage = null;
-  const stage2Clip = document.getElementById("stage2-clip");
-
-  function ensureClipPlaying() {
-    if (!stage2Clip) return;
-    stage2Clip.muted = true;
-    stage2Clip.defaultMuted = true;
-    stage2Clip.playsInline = true;
-    stage2Clip.loop = true;
-    if (stage2Clip.paused) {
-      stage2Clip.play().catch(() => {});
-    }
-  }
-
-  if (stage2Clip) {
-    ensureClipPlaying();
-    stage2Clip.addEventListener("canplay", ensureClipPlaying, { once: true });
-    window.addEventListener("touchstart", ensureClipPlaying, { passive: true });
-  }
 
   function startPortrait() {
     if (started) return;
     started = true;
     startTime = performance.now();
-    ensureClipPlaying();
     if (preloadedImage && preloadedImage.complete && preloadedImage.naturalWidth > 0) {
       image = preloadedImage;
       build();
